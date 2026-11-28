@@ -1,6 +1,5 @@
 import { Header } from '@/components/Header';
 import ContactCTA from '@/components/shared/ContactCTA';
-import CustomCursor from '@/components/CustomCursor';
 import ContactForm from '@/components/shared/ContactForm';
 import FloatingWhatsApp from '@/components/shared/FloatingWhatsApp';
 import ScrollReveal from '@/components/shared/ScrollReveal';
@@ -8,6 +7,7 @@ import { hasLocale, Locale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ReactNode } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Toaster } from 'sonner';
 
@@ -28,10 +28,13 @@ export async function generateMetadata(props: Omit<Props, 'children'>) {
 
   const path = locale === routing.defaultLocale ? '/' : `/${locale}`;
 
+  // og:image comes from the file-based ./opengraph-image route (one per locale, content-hashed URL).
+  // X/Twitter falls back to og:image, so the card only needs its type.
   return {
     metadataBase: new URL(SITE_URL),
     title: t('metadata.title'),
     description: t('metadata.description'),
+    applicationName: 'M&L Software',
     alternates: {
       canonical: path,
       languages: {
@@ -48,8 +51,13 @@ export async function generateMetadata(props: Omit<Props, 'children'>) {
       siteName: 'M&L Software',
       locale: locale === 'pt' ? 'pt_BR' : locale,
       type: 'website'
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('metadata.title'),
+      description: t('metadata.description')
     }
-  };
+  } satisfies Metadata;
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -70,7 +78,6 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Toaster richColors />
         </div>
       </main>
-      <CustomCursor />
       <FloatingWhatsApp />
       <ScrollReveal />
     </NextIntlClientProvider>

@@ -26,12 +26,32 @@ pnpm lint          # ESLint (flat config via eslint.config.mjs)
 There is no test suite. Treat `pnpm build` and `pnpm lint` as the verification gates —
 both must pass before considering a change done.
 
+Visual review tooling (dev-only; outputs must live outside the repo):
+
+```bash
+pnpm shots --out <dir> [--build] [--round N] [--quick]   # fixed-viewpoint screenshots + scroll videos/contact sheets
+pnpm perf  --out <dir> [--baseline <perf json>]          # lab LCP/CLS/long tasks/frame pacing (relative numbers)
+pnpm size  [--save f.json] [--baseline f.json]           # first-load JS per route (after a build)
+pnpm check:i18n                                          # pt/en/es catalogs in sync
+```
+
+`playwright-core` is pinned to an exact version so it reuses the locally cached Chromium; review builds
+inject stand-in `NEXT_PUBLIC_*` contact links (see `scripts/lib/server.mjs`).
+
 ## Architecture
 
 - **Framework:** Next.js 16 App Router (`src/app`). React 19.
 - **Styling:** Tailwind CSS v4 (configured through `@tailwindcss/postcss` in `postcss.config.mjs`;
-  no `autoprefixer` — Tailwind v4 handles it). Global styles in `src/app/globals.css`.
-  `tw-animate-css` for animation utilities. `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
+  no `autoprefixer` — Tailwind v4 handles it). Global styles and design tokens in `src/app/globals.css`.
+  `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
+- **Brand:** palette from the logo — paper `#F4F4F2`, graphite `#0F1513`, ink `#0F1312`, one green `#0FA14B`.
+  The UI is monochrome; green is a signal only (`text-signal` for green text/icons at AA, `fill-brand`
+  for the logo's L and small graphics). The logo is inline SVG: `<Logo variant="lockup|mark|wordmark">`
+  in `src/components/brand/` (geometry in `logo-geometry.ts`, generated — do not hand-edit). Icons:
+  `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `manifest.ts`, `public/icons/*`; per-locale share
+  images from `src/app/[locale]/opengraph-image.tsx` (static Archivo TTFs in `src/assets/fonts/`).
+- **Type:** one family, two faces — Archivo variable for text (`font-sans`) and a static Archivo Expanded
+  ExtraBold for headings (`font-display`), both via `next/font` in `src/app/layout.tsx`.
 - **i18n:** `next-intl` v4. Locales are `pt`, `en`, `es` (default `pt`, `localePrefix: 'as-needed'`:
   pt at `/`, others at `/en`, `/es`; `localeDetection` off). The single source of truth
   for routing/locales is `src/i18n/routing.ts` (`defineRouting`). Related files:
@@ -41,10 +61,12 @@ both must pass before considering a change done.
   - Translation catalogs live in `src/messages/{en,es,pt}.json` — **keep all three in sync** when
     adding or changing keys.
 - **Routing:** single home page `/[locale]`. Permanent redirects (old `/pt/*`, removed `/experience`
-  pages, `.tech` host) live in `next.config.mjs` `redirects()`.
-- **Theming:** `next-themes` via `src/providers/ThemeProvider.tsx`. Components that read the theme use a
-  mount-gate (`useState(false)` + `setMounted(true)` in an effect) to avoid hydration mismatch — these
-  carry an intentional `// eslint-disable-next-line react-hooks/set-state-in-effect`.
+  pages, `.tech` host, old raster logos) live in `next.config.mjs` `redirects()`. The per-locale
+  `/{locale}/opengraph-image` routes are excluded from both the `/pt/*` redirect and the proxy matcher.
+- **Theming:** `next-themes` via `src/providers/ThemeProvider.tsx`, `defaultTheme="system"`. Prefer
+  CSS-only theme variants (`dark:`) so nothing reads the theme during render (see `ThemeToggle.tsx`).
+  A component that must read `resolvedTheme` while rendering needs a mount-gate (`useState(false)` +
+  `setMounted(true)` in an effect, with `// eslint-disable-next-line react-hooks/set-state-in-effect`).
 - **Components:** `src/components/home/*` (page sections), `src/components/shared/*` (reusable widgets:
   contact form, CTAs, WhatsApp, Facebook Pixel, etc.), plus top-level `Header`, locale switcher.
   Home sections: Hero → Pillars (4 buyer-pain verticals) → Packages → Projects (cases) → Process.

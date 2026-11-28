@@ -1,8 +1,8 @@
 {
   "hero": {
     "eyebrow": "M&L Software · Software house · São Paulo",
-    "headline": "Software engineering for operations that can't stop.",
-    "subheadline": "Our team builds and modernizes the systems behind payments, documents, customer service and integrations — production code, not just prototypes.",
+    "headline": "Software engineering for operations that can’t stop.",
+    "subheadline": "Our team builds and modernizes the systems behind payments, documents, customer service and integrations — production code, not just prototypes.",
     "primaryCTA": "Book a call",
     "secondaryCTA": "Chat on WhatsApp",
     "panelLabel": "Where we work"
@@ -21,8 +21,8 @@
         "result": "Real-time PIX reconciliation for a Brazilian payments fintech, an M&L client, handling six-figure monthly volume."
       },
       "documents": {
-        "title": "Document Automation & Back-office",
-        "why": "Manual document issuing and review bottleneck the back-office and don't scale as the operation grows.",
+        "title": "Document Automation & Back‑office",
+        "why": "Manual document issuing and review bottleneck the back‑office and don’t scale as the operation grows.",
         "what": "We automate invoice issuing and document workflows, and apply AI to analyze, validate and approve documents safely.",
         "result": "120 invoices per minute with zero data loss, and 5 to 10 minutes of manual review removed per document with AI."
       },
@@ -92,7 +92,7 @@
     "heading": "How it works",
     "consultation": {
       "title": "Intro call",
-      "description": "30 minutes, no commitment. We map your operation's pain and tell you honestly whether we're the right team."
+      "description": "30 minutes, no commitment. We map your operation’s pain and tell you honestly whether we’re the right team."
     },
     "proposal": {
       "title": "Proposal",
@@ -108,8 +108,8 @@
     }
   },
   "contactCta": {
-    "heading": "Let's remove this bottleneck from your operation.",
-    "paragraph": "Tell our team what's holding you back today.",
+    "heading": "Let’s remove this bottleneck from your operation.",
+    "paragraph": "Tell our team what’s holding you back today.",
     "book": "Book a call",
     "whatsapp": "Chat on WhatsApp"
   },
@@ -122,7 +122,7 @@
     "emailError": "Please enter a valid email.",
     "message": "Tell us about your project",
     "messageError": "Please add a few details about your project (at least 30 characters).",
-    "successMessage": "Message sent. We'll get back to you soon.",
+    "successMessage": "Message sent. We’ll get back to you soon.",
     "errorMessage": "Failed to send. Please try again.",
     "networkErrorMessage": "Network error. Please try again later.",
     "send": "Send message",
@@ -130,6 +130,7 @@
   },
   "header": {
     "cta": "Book a call",
+    "toggleTheme": "Toggle light/dark theme",
     "nav": {
       "solutions": "Solutions",
       "packages": "Formats",
@@ -139,14 +140,14 @@
   },
   "LocaleSwitcher": {
     "label": "Change language",
-    "locale": "{locale, select, es {🇪🇸 Spanish} en {🇺🇸 English} pt {🇧🇷 Portuguese} other {Unknown}}"
+    "locale": "{locale, select, es {Español} en {English} pt {Português} other {Unknown}}"
   },
   "metadata": {
-    "title": "M&L Software — Software house for payments, automation and AI",
+    "title": "M&L Software — Software house for payments, automation and AI",
     "description": "Software house in São Paulo, Brazil. Payments and reconciliation, document automation, secure AI on WhatsApp Business and legacy system modernization."
   },
   "notFound": {
-    "message": "Sorry, we couldn't find the page you were looking for.",
+    "message": "Sorry, we couldn’t find the page you were looking for.",
     "goHome": "Back to home"
   }
 }

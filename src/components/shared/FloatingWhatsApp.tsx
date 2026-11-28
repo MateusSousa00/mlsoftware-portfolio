@@ -28,11 +28,11 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t('whatsapp')}
-        className="group relative flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md ring-1 ring-border transition-colors hover:bg-primary/90"
         onClick={() => trackWhatsAppClick('floating-button')}
       >
-        <FaWhatsapp className="relative z-10 w-7 h-7" />
-        <span className="absolute right-16 px-3 py-1.5 rounded-lg bg-foreground text-background text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+        <FaWhatsapp aria-hidden className="relative z-10 h-6 w-6" />
+        <span className="absolute right-14 px-3 py-1.5 rounded-lg bg-foreground text-background text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
           {t('whatsapp')}
         </span>
       </Link>

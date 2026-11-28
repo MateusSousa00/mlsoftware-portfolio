@@ -23,9 +23,12 @@ const nextConfig = {
       { source: '/:locale(en|es)/:slug(experience|experiencia)', destination: '/:locale', statusCode: 301 },
       { source: '/pt/:slug(experience|experiencia)', destination: '/', statusCode: 301 },
       { source: '/:slug(experience|experiencia)', destination: '/', statusCode: 301 },
+      // Old raster logos may still be hotlinked (e-mail signatures, profiles): point them at the new icon.
+      { source: '/:file(M|mlsoftware|ML_SOFTWARE).png', destination: '/icons/icon-512.png', statusCode: 301 },
       // Portuguese is now the unprefixed default; old /pt URLs move permanently.
       { source: '/pt', destination: '/', statusCode: 301 },
-      { source: '/pt/:path*', destination: '/:path*', statusCode: 301 }
+      // (except the per-locale social images, which keep their /pt/ URL)
+      { source: '/pt/:path((?!opengraph-image|twitter-image).*)', destination: '/:path', statusCode: 301 }
     ];
   }
 };

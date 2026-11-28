@@ -36,14 +36,14 @@ export default function LocaleSwitcherSelect({ children, defaultValue, label }: 
     <label className={clsx('relative block', isPending && 'opacity-50')}>
       <p className="sr-only">{label}</p>
       <select
-        className="inline-flex cursor-pointer appearance-none rounded-lg border border-border bg-background py-2 pl-3 pr-9 text-sm font-medium text-foreground transition-colors hover:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:cursor-not-allowed"
+        className="inline-flex h-10 cursor-pointer appearance-none rounded-lg border border-transparent bg-transparent pl-3 pr-8 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed"
         defaultValue={defaultValue}
         disabled={isPending}
         onChange={onSelectChange}
       >
         {children}
       </select>
-      <FaChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+      <FaChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 h-2.5 w-2.5 -translate-y-1/2 text-muted-foreground" />
     </label>
   );
 }

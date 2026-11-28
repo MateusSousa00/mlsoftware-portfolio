@@ -2,8 +2,8 @@
   "hero": {
     "eyebrow": "M&L Software · Software house · São Paulo",
     "headline": "Engenharia de software para operações que não podem parar.",
-    "subheadline": "Nosso time constrói e moderniza os sistemas por trás de pagamentos, documentos, atendimento e integrações — com código em produção, não apenas protótipos.",
-    "primaryCTA": "Agendar uma conversa",
+    "subheadline": "Nosso time constrói e moderniza os sistemas por trás de pagamentos, documentos, atendimento e integrações — com código em produção, não apenas protótipos.",
+    "primaryCTA": "Agendar conversa",
     "secondaryCTA": "Falar no WhatsApp",
     "panelLabel": "Onde atuamos"
   },
@@ -21,8 +21,8 @@
         "result": "Conciliação PIX em tempo real para uma fintech brasileira de pagamentos, cliente da M&L, com volume de seis dígitos por mês."
       },
       "documents": {
-        "title": "Automação de Documentos & Back-office",
-        "why": "Emissão e revisão manual de documentos travam o back-office e não escalam com o crescimento da operação.",
+        "title": "Automação de Documentos & Back‑office",
+        "why": "Emissão e revisão manual de documentos travam o back‑office e não escalam com o crescimento da operação.",
         "what": "Automatizamos emissão de notas fiscais e fluxos de documentos, e aplicamos IA para analisar, validar e aprovar documentos com segurança.",
         "result": "120 notas fiscais por minuto com zero perda de dados, e de 5 a 10 minutos de revisão manual eliminados por documento com IA."
       },
@@ -110,7 +110,7 @@
   "contactCta": {
     "heading": "Vamos tirar esse gargalo da sua operação.",
     "paragraph": "Conte para nosso time o que está travando hoje.",
-    "book": "Agendar uma conversa",
+    "book": "Agendar conversa",
     "whatsapp": "Falar no WhatsApp"
   },
   "contactForm": {
@@ -130,6 +130,7 @@
   },
   "header": {
     "cta": "Agendar conversa",
+    "toggleTheme": "Alternar tema claro/escuro",
     "nav": {
       "solutions": "Soluções",
       "packages": "Formatos",
@@ -139,10 +140,10 @@
   },
   "LocaleSwitcher": {
     "label": "Alterar idioma",
-    "locale": "{locale, select, es {🇪🇸 Espanhol} en {🇺🇸 Inglês} pt {🇧🇷 Português} other {Unknown}}"
+    "locale": "{locale, select, es {Español} en {English} pt {Português} other {Unknown}}"
   },
   "metadata": {
-    "title": "M&L Software — Software house para pagamentos, automação e IA",
+    "title": "M&L Software — Software house para pagamentos, automação e IA",
     "description": "Software house em São Paulo. Pagamentos e conciliação, automação de documentos, WhatsApp Business com IA segura e modernização de sistemas legados."
   },
   "notFound": {

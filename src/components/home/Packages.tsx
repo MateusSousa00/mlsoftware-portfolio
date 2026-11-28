@@ -49,7 +49,7 @@ export default function Packages() {
                   target={calendly ? '_blank' : undefined}
                   rel={calendly ? 'noopener noreferrer' : undefined}
                   onClick={() => trackScheduleClick()}
-                  className="mt-8 inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/60 hover:text-primary active:scale-[0.97]"
+                  className="mt-8 inline-flex items-center justify-center rounded-lg border border-input px-5 py-3 text-sm font-semibold text-foreground transition hover:border-primary/60 hover:text-primary active:scale-[0.97]"
                 >
                   {t('cta')}
                 </Link>
