@@ -1,18 +1,18 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { routing } from '@/i18n/routing';
-import LocaleSwitcherSelect from './LocaleSwitcherSelect';
+import { LocaleMenu } from './LocaleMenu';
 
-export default function LocaleSwitcher() {
+export default function LocaleSwitcher({ side, align }: { side?: 'bottom' | 'top'; align?: 'start' | 'end' }) {
   const t = useTranslations('LocaleSwitcher');
   const locale = useLocale();
 
   return (
-    <LocaleSwitcherSelect defaultValue={locale} label={t('label')}>
-      {routing.locales.map((cur) => (
-        <option key={cur} value={cur} className="bg-background text-foreground">
-          {t('locale', { locale: cur })}
-        </option>
-      ))}
-    </LocaleSwitcherSelect>
+    <LocaleMenu
+      current={locale}
+      label={t('label')}
+      side={side}
+      align={align}
+      items={routing.locales.map((cur) => ({ locale: cur, label: t('locale', { locale: cur }) }))}
+    />
   );
 }

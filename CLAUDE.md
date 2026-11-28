@@ -29,7 +29,7 @@ both must pass before considering a change done.
 Visual review tooling (dev-only; outputs must live outside the repo):
 
 ```bash
-pnpm shots --out <dir> [--build] [--round N] [--quick]   # fixed-viewpoint screenshots + scroll videos/contact sheets
+pnpm shots --out <dir> [--build] [--round N] [--quick]   # fixed-viewpoint screenshots + motion frame sheets
 pnpm perf  --out <dir> [--baseline <perf json>]          # lab LCP/CLS/long tasks/frame pacing (relative numbers)
 pnpm size  [--save f.json] [--baseline f.json]           # first-load JS per route (after a build)
 pnpm check:i18n                                          # pt/en/es catalogs in sync
@@ -45,8 +45,8 @@ inject stand-in `NEXT_PUBLIC_*` contact links (see `scripts/lib/server.mjs`).
   no `autoprefixer` — Tailwind v4 handles it). Global styles and design tokens in `src/app/globals.css`.
   `cn()` helper in `src/lib/utils.ts` (clsx + tailwind-merge).
 - **Brand:** palette from the logo — paper `#F4F4F2`, graphite `#0F1513`, ink `#0F1312`, one green `#0FA14B`.
-  The UI is monochrome; green is a signal only (`text-signal` for green text/icons at AA, `fill-brand`
-  for the logo's L and small graphics). The logo is inline SVG: `<Logo variant="lockup|mark|wordmark">`
+  The UI is monochrome; green is a signal only (`text-signal` for green text at AA; `text-brand`/`fill-brand`
+  for glyphs, dots, the logo's L and small graphics — 3:1 non-text). The logo is inline SVG: `<Logo variant="lockup|mark|wordmark">`
   in `src/components/brand/` (geometry in `logo-geometry.ts`, generated — do not hand-edit). Icons:
   `src/app/icon.svg`, `favicon.ico`, `apple-icon.png`, `manifest.ts`, `public/icons/*`; per-locale share
   images from `src/app/[locale]/opengraph-image.tsx` (static Archivo TTFs in `src/assets/fonts/`).
@@ -67,10 +67,33 @@ inject stand-in `NEXT_PUBLIC_*` contact links (see `scripts/lib/server.mjs`).
   CSS-only theme variants (`dark:`) so nothing reads the theme during render (see `ThemeToggle.tsx`).
   A component that must read `resolvedTheme` while rendering needs a mount-gate (`useState(false)` +
   `setMounted(true)` in an effect, with `// eslint-disable-next-line react-hooks/set-state-in-effect`).
-- **Components:** `src/components/home/*` (page sections), `src/components/shared/*` (reusable widgets:
-  contact form, CTAs, WhatsApp, Facebook Pixel, etc.), plus top-level `Header`, locale switcher.
-  Home sections: Hero → Pillars (4 buyer-pain verticals) → Packages → Projects (cases) → Process.
+- **Components:** `src/components/home/*` (page sections, server components), `src/components/shared/*`
+  (contact form, WhatsApp button, click tracking, Facebook Pixel), `src/components/ui/button.tsx`
+  (`buttonVariants` via cva — the one button system), `src/components/icons.tsx` (the site's glyph set;
+  no icon library), plus `Header`, `Footer`, `MobileMenu` (full-height sheet below `lg`), `LocaleMenu`
+  (custom language popover — never a native `<select>`) and `ThemeToggle`.
+  Page: Hero → Pillars (4 areas) → Packages (comparison table) → Projects (cases) → Process → Contact.
+- **Signature — the console:** the hero's `src/components/console/` is a scripted operations log
+  (`console-data.ts`: fixed events/intervals so SSR and hydration match; `ConsoleStream.tsx` streams
+  rows with transform/opacity only; a processing row shows its `console.pending.*` wording, then the
+  `console.events.*` one; pauses on list hover/offscreen/hidden tab/the pause button, starts paused with
+  reduced motion). The contact form (`shared/ContactForm.tsx`) reuses the same console frame (mono only
+  for prompt labels and typed text; a blinking `.prompt-cursor` sits in the active empty field — Nome
+  by default, then whichever field was focused last). Everything it shows is labelled
+  "Simulação".
+- **Pillars scene:** on `lg` the four areas are a pinned scene (`Pillars.tsx` markup + `PillarStory.tsx`
+  driver + `.story-*` CSS in `globals.css`): text and specimen stay fixed side by side while scroll
+  progress swaps the step, replays its specimen (`specimens/Specimens.tsx`, beats via `.beat` + `--t`)
+  and fills the progress rail. One shared card frame (`.story-frame`, with "Simulação") and one controls
+  row (`.story-controls`: rail + replay, on the card's bottom line) never fade — only step text and
+  specimen contents swap, outgoing cleared before incoming. Below `lg` the pairs stack, each specimen card
+  drifts into place with scroll (`animation-timeline: view()`, parallax against the text) and builds once
+  on entry.
+- **Motion policy:** only the hero entrance, the console, the pillar scene/specimens (incl. the mobile
+  scroll drift), the form's prompt cursor, popovers and responses to user actions move. No section fade-ups. Every effect has a reduced-motion variant; the
+  hero headline is the LCP element and must never start transparent (`.enter-lead`).
 - **Contact form:** `src/app/api/contact/route.ts` proxies submissions to Formspree (`FORMSPREE_URL`).
+  Conversion clicks are tracked by `data-track="schedule" | "whatsapp:<source>"` (`ClickTracking.tsx`).
 - **Analytics:** Google Analytics / Google Tag (`@next/third-parties`) and a Facebook Pixel component.
 
 ## Environment variables

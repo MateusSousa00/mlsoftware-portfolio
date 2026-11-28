@@ -1,82 +1,55 @@
-'use client';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { FaWhatsapp } from 'react-icons/fa';
-import { trackScheduleClick, trackWhatsAppClick } from '@/components/shared/FacebookPixel';
-import { PILLARS } from './Pillars';
+import { OpsConsole } from '@/components/console/OpsConsole';
+import { WhatsAppIcon } from '@/components/icons';
+import { buttonVariants } from '@/components/ui/button';
 import { motion } from '@/lib/motion';
+import { whatsappUrl, calendarUrl } from '@/lib/contact';
 
 export default function Hero() {
   const t = useTranslations('hero');
-  const tp = useTranslations('pillars.items');
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
-  const calendly = process.env.NEXT_PUBLIC_CALENDIFY_URL || '';
+  const whatsapp = whatsappUrl();
+  const calendly = calendarUrl();
 
   return (
-    <section id="about" className="relative overflow-hidden px-6 pt-16 pb-24 md:pt-24 md:pb-32">
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        {/* Left: copy */}
-        <div className="text-center lg:text-left">
-          <p className="enter mb-5 text-sm font-medium tracking-wide text-muted-foreground" style={motion(0, 20)}>
-            {t('eyebrow')}
-          </p>
-
-          <h1 style={motion(0, 20)} className="enter font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
+    <section id="about" className="px-6 pt-12 pb-16 md:pt-20 lg:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-x-12">
+        <div>
+          {/* One orchestrated entrance: headline, then copy, then actions, then the console. */}
+          <h1
+            style={motion(0, 6)}
+            className="enter-lead font-display text-[2.125rem] leading-[1.04] tracking-[-0.02em] sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
+          >
             {t('headline')}
           </h1>
-
-          <p style={motion(120)} className="enter mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground lg:mx-0">
+          <p style={motion(80, 12)} className="enter mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
             {t('subheadline')}
           </p>
-
-          <div
-            style={motion(220, 12)}
-            className="enter mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
-          >
-            <Link
+          <div style={motion(140, 6)} className="enter-lead mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
               href={calendly || '#contact'}
               target={calendly ? '_blank' : undefined}
               rel={calendly ? 'noopener noreferrer' : undefined}
-              onClick={() => trackScheduleClick()}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-7 py-3.5 text-base font-semibold text-primary-foreground transition hover:bg-primary/90 active:scale-[0.97]"
+              data-track="schedule"
+              className={buttonVariants({ size: 'lg' })}
             >
               {t('primaryCTA')}
-            </Link>
+            </a>
             {whatsapp && (
-              <Link
+              <a
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick('hero')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-input px-7 py-3.5 text-base font-semibold text-foreground transition hover:border-primary/60 hover:text-primary active:scale-[0.97]"
+                data-track="whatsapp:hero"
+                className={buttonVariants({ intent: 'secondary', size: 'lg' })}
               >
-                <FaWhatsapp className="h-5 w-5" />
+                <WhatsAppIcon className="h-[1.125rem] w-[1.125rem]" />
                 {t('secondaryCTA')}
-              </Link>
+              </a>
             )}
           </div>
         </div>
 
-        {/* Right: pillars panel */}
-        <div style={motion(300, 8)} className="enter relative mx-auto w-full max-w-sm">
-          <div className="rounded-2xl border border-border bg-card p-7 md:p-8">
-            <p className="mb-6 text-xs font-medium uppercase tracking-wider text-primary">{t('panelLabel')}</p>
-            <ol className="space-y-5">
-              {PILLARS.map((id, i) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="group flex items-baseline gap-4">
-                    <span className="font-display text-sm font-semibold text-primary">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-display text-lg font-semibold leading-snug transition group-hover:text-primary">
-                      {tp(`${id}.title`)}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <OpsConsole style={motion(200, 8)} className="enter" />
       </div>
     </section>
   );

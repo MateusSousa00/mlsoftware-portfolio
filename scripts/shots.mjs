@@ -5,12 +5,13 @@
  *   pnpm shots --out <abs dir outside repo> [--build] [--round N] [--url http://localhost:3000]
  *              [--quick] [--only <id substring>] [--no-video]
  *
- * Writes <out>/round-NN/{shots,sheets,video,critic}/ plus manifest.json with stable viewpoint ids
+ * Writes <out>/round-NN/{shots,sheets,frames,critic}/ plus manifest.json with stable viewpoint ids
  * ("pt-d-dark" = locale-size-scheme). Exits 1 when any page logs a console error, a hydration
  * error, an uncaught exception or an HTTP response >= 400.
  */
 import { chromium } from 'playwright-core';
 import { spawnSync } from 'node:child_process';
+import { readdirSync, rmSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -239,55 +240,94 @@ function ffmpeg(ffArgs) {
   return spawnSync('ffmpeg', ['-hide_banner', '-y', ...ffArgs], { encoding: 'utf8' });
 }
 
-/** Scripted scroll-through recording, then contact sheets a critic can read as stills. */
-async function captureVideo(browser, vp, url, videoDir, sheetsDir) {
-  const { viewport } = SIZES[vp.size];
-  const context = await browser.newContext(
-    contextOptions(vp, { recordVideo: { dir: videoDir, size: viewport } })
-  );
+/** Frames → contact sheets (`tile`), one sheet per `cols×rows` frames. */
+function tile(framesDir, out, { cols, rows, width }) {
+  ffmpeg(['-framerate', '8', '-i', path.join(framesDir, 'f-%04d.jpg'), '-vf', `scale=${width}:-1,tile=${cols}x${rows}`, out]);
+}
+
+/**
+ * Motion review frames. Instead of a wall-clock video (the WSL host clock jumps, which pads
+ * recordings with frozen frames), frames are sampled with screenshots in page time:
+ *  - load: as many frames as possible during the first 1.6 s (hero entrance);
+ *  - console: a burst right after a new console row is inserted;
+ *  - overview: a scripted scroll in 120 px steps, holding ~1.5 s (6 frames) at each section top.
+ */
+async function captureMotion(browser, vp, url, framesRoot, sheetsDir) {
+  const context = await browser.newContext(contextOptions(vp));
   await stubThirdParties(context);
   const page = await context.newPage();
-  await page.goto(url, { waitUntil: 'load' });
-  await page.waitForTimeout(3000);
-  const holds = await page.$$eval('[data-shot-hold], main section[id]', (els) =>
-    [...new Set(els.map((el) => Math.round(el.getBoundingClientRect().top + window.scrollY)))].sort(
-      (a, b) => a - b
+  const dirs = Object.fromEntries(
+    await Promise.all(
+      ['load', 'console', 'overview'].map(async (name) => {
+        const dir = path.join(framesRoot, vp.id, name);
+        await fs.rm(dir, { recursive: true, force: true });
+        await fs.mkdir(dir, { recursive: true });
+        return [name, dir];
+      })
     )
+  );
+  const counters = { load: 0, console: 0, overview: 0 };
+  const shot = (name) =>
+    page.screenshot({
+      path: path.join(dirs[name], `f-${String(counters[name]++).padStart(4, '0')}.jpg`),
+      type: 'jpeg',
+      quality: 70,
+      scale: 'css'
+    });
+
+  await page.goto(url, { waitUntil: 'commit' });
+  await page.waitForSelector('h1');
+  const t0 = performance.now();
+  while (performance.now() - t0 < 1600) await shot('load');
+
+  const fresh = await page
+    .waitForSelector('[data-console] li[data-fresh]', { timeout: 9000 })
+    .then(() => true)
+    .catch(() => false);
+  if (fresh) {
+    const t1 = performance.now();
+    while (performance.now() - t1 < 900) await shot('console');
+  }
+
+  const holds = await page.$$eval('[data-shot-hold], main section[id]', (els) =>
+    [...new Set(els.map((el) => Math.round(el.getBoundingClientRect().top + window.scrollY)))].sort((a, b) => a - b)
   );
   const max = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
   let y = 0;
   let hold = 0;
   while (y < max) {
-    y = Math.min(max, y + 60);
+    y = Math.min(max, y + 120);
     await scrollTo(page, y);
-    await page.waitForTimeout(50);
+    await page.waitForTimeout(60);
+    await shot('overview');
     while (hold < holds.length && holds[hold] <= y) {
-      await page.waitForTimeout(1500);
+      for (let k = 0; k < 6; k++) {
+        await page.waitForTimeout(250);
+        await shot('overview');
+      }
       hold++;
     }
   }
-  await page.waitForTimeout(1000);
-  const video = page.video();
   await context.close();
-  const raw = await video.path();
-  const file = path.join(videoDir, `${vp.id}.webm`);
-  await fs.rename(raw, file);
 
-  const sheets = [];
-  const overview = path.join(sheetsDir, `${vp.id}-overview-%02d.png`);
-  ffmpeg(['-i', file, '-vf', 'fps=4,scale=360:-1,tile=6x6', overview]);
-  const burst = path.join(sheetsDir, `${vp.id}-burst-load-%02d.png`);
-  ffmpeg(['-t', '3', '-i', file, '-vf', 'fps=25,scale=480:-1,tile=5x5', burst]);
-  for (const name of await fs.readdir(sheetsDir)) {
-    if (name.startsWith(`${vp.id}-`)) sheets.push(path.join(sheetsDir, name));
+  // Drop sheets of an earlier run so a shorter sequence leaves no stale pages behind.
+  for (const name of readdirSync(sheetsDir)) {
+    if (name.startsWith(`${vp.id}-`)) rmSync(path.join(sheetsDir, name));
   }
+  tile(dirs.load, path.join(sheetsDir, `${vp.id}-burst-load-%02d.png`), { cols: 5, rows: 5, width: 480 });
+  if (fresh) tile(dirs.console, path.join(sheetsDir, `${vp.id}-burst-console-%02d.png`), { cols: 5, rows: 4, width: 480 });
+  tile(dirs.overview, path.join(sheetsDir, `${vp.id}-overview-%02d.png`), { cols: 6, rows: 6, width: 360 });
+  const sheets = readdirSync(sheetsDir)
+    .filter((name) => name.startsWith(`${vp.id}-`))
+    .map((name) => path.join(sheetsDir, name))
+    .sort();
 
-  // Scene-change scores flag "pops" (abrupt full-frame changes) for the motion critic.
-  const scd = ffmpeg(['-i', file, '-vf', 'scdet=threshold=6', '-f', 'null', '-']);
+  // Scene-change scores over the scroll frames flag abrupt changes for the motion critic.
+  const scd = ffmpeg(['-framerate', '8', '-i', path.join(dirs.overview, 'f-%04d.jpg'), '-vf', 'scdet=threshold=6', '-f', 'null', '-']);
   const pops = [...(scd.stderr ?? '').matchAll(/lavfi\.scd\.score:\s*([\d.]+),\s*lavfi\.scd\.time:\s*([\d.]+)/g)].map(
-    (m) => ({ score: Number(m[1]), time: Number(m[2]) })
+    (m) => ({ score: Number(m[1]), frame: Math.round(Number(m[2]) * 8) })
   );
-  return { video: file, sheets: sheets.sort(), pops };
+  return { frames: framesRoot, sheets, pops, counts: counters };
 }
 
 async function captureViewpoint(browser, vp, base) {
@@ -305,6 +345,26 @@ async function captureViewpoint(browser, vp, base) {
   const entry = { ...vp, url, viewport: SIZES[vp.size].viewport, errors };
   entry.frames = await captureFrames(page, dir);
   entry.sections = await captureSections(page, dir);
+  // Disclosure menus (the small-screen nav) get an "open" still.
+  const menuButton = page.locator('header [data-menu-trigger]').first();
+  if ((await menuButton.count()) && (await menuButton.isVisible())) {
+    await scrollTo(page, 0);
+    await menuButton.click();
+    await page.waitForTimeout(300);
+    entry.menuOpen = path.join(dir, 'menu-open.png');
+    await page.screenshot({ path: entry.menuOpen, scale: 'css', animations: 'disabled' });
+    await page.keyboard.press('Escape');
+  }
+  // Popover menus (the language switcher) get an "open" still.
+  const localeButton = page.locator('header [aria-haspopup="menu"]').first();
+  if ((await localeButton.count()) && (await localeButton.isVisible())) {
+    await scrollTo(page, 0);
+    await localeButton.click();
+    await page.waitForTimeout(300);
+    entry.localeMenuOpen = path.join(dir, 'locale-menu-open.png');
+    await page.screenshot({ path: entry.localeMenuOpen, scale: 'css', animations: 'disabled' });
+    await page.keyboard.press('Escape');
+  }
   if (EXTRAS.focus.has(vp.id)) entry.focus = await captureFocus(page, dir);
   if (EXTRAS.form.has(vp.id)) Object.assign(entry, await captureForm(page, dir));
   Object.assign(entry, await captureConsole(context, url, dir));
@@ -312,11 +372,10 @@ async function captureViewpoint(browser, vp, base) {
 
   if (EXTRAS.headerDetail.has(vp.id)) entry.headerDetail = await captureHeaderDetail(browser, vp, url, dir);
   if (EXTRAS.video.has(vp.id) && !args['no-video']) {
-    const videoDir = path.join(DIR, 'video');
+    const framesRoot = path.join(DIR, 'frames');
     const sheetsDir = path.join(DIR, 'sheets');
-    await fs.mkdir(videoDir, { recursive: true });
     await fs.mkdir(sheetsDir, { recursive: true });
-    entry.motion = await captureVideo(browser, vp, url, videoDir, sheetsDir);
+    entry.motion = await captureMotion(browser, vp, url, framesRoot, sheetsDir);
   }
 
   // Critic copies stay <= 1600 px wide.
@@ -346,11 +405,11 @@ async function main() {
   const manifest = { round: ROUND, createdAt: new Date().toISOString(), base: server.base, viewpoints: [] };
   try {
     for (const vp of viewpoints) {
-      const started = Date.now();
+      const started = performance.now();
       const entry = await captureViewpoint(browser, vp, server.base);
       manifest.viewpoints.push(entry);
       const flag = entry.errors.length ? ` — ${entry.errors.length} error(s)` : '';
-      console.log(`✓ ${vp.id} (${((Date.now() - started) / 1000).toFixed(1)}s)${flag}`);
+      console.log(`✓ ${vp.id} (${((performance.now() - started) / 1000).toFixed(1)}s)${flag}`);
     }
     // Social share images, as crawlers fetch them.
     manifest.shareImages = {};

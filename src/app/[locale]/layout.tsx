@@ -1,15 +1,13 @@
 import { Header } from '@/components/Header';
-import ContactCTA from '@/components/shared/ContactCTA';
-import ContactForm from '@/components/shared/ContactForm';
+import { Footer } from '@/components/Footer';
+import ClickTracking from '@/components/shared/ClickTracking';
 import FloatingWhatsApp from '@/components/shared/FloatingWhatsApp';
-import ScrollReveal from '@/components/shared/ScrollReveal';
 import { hasLocale, Locale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Toaster } from 'sonner';
 
 const SITE_URL = 'https://mlsoftware.com.br';
 
@@ -67,19 +65,16 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
+  // Client components only need these namespaces; everything else renders on the server.
+  const messages = await getMessages();
+
   return (
-    <NextIntlClientProvider>
+    <NextIntlClientProvider messages={{ contactForm: messages.contactForm, contactCta: messages.contactCta }}>
       <Header />
-      <main className="pt-20">
-        <div className="mx-auto w-full">
-          {children}
-          <ContactCTA />
-          <ContactForm />
-          <Toaster richColors />
-        </div>
-      </main>
+      <main className="pt-16 lg:pt-[4.5rem]">{children}</main>
+      <Footer />
       <FloatingWhatsApp />
-      <ScrollReveal />
+      <ClickTracking />
     </NextIntlClientProvider>
   );
 }

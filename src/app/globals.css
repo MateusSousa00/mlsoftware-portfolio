@@ -78,11 +78,27 @@
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
-  /* Display headings never end on a stranded word. */
+  /* Display headings never end on a stranded word; paragraphs avoid one-word last lines. */
   h1,
   h2,
   h3 {
     text-wrap: balance;
+  }
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+  /* Very large screens: scale the whole rem-based system instead of floating a small column. */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 2400px) {
+    html {
+      font-size: 125%;
+    }
   }
 }
 
@@ -110,17 +126,295 @@
   animation: rise 700ms var(--ease-out-quint) var(--delay, 0ms) both;
 }
 
-/* Scroll reveal. Elements render visible; ScrollReveal only hides the ones below the fold
-   after hydration, so content never depends on JS to appear. Plays once. */
-[data-reveal='hidden'] {
-  opacity: 0;
-  transform: translateY(var(--rise, 24px));
+/* The hero headline is the largest paint (LCP): it settles into place but is never transparent. */
+@keyframes settle {
+  from {
+    transform: translateY(var(--rise, 16px));
+  }
 }
 
-[data-reveal='shown'] {
-  transition:
-    opacity 700ms var(--ease-out-quint) var(--delay, 0ms),
-    transform 700ms var(--ease-out-quint) var(--delay, 0ms);
+.enter-lead {
+  animation: settle 700ms var(--ease-out-quint) var(--delay, 0ms) both;
+}
+
+/* ---------------------------------------------------------------------------
+ * Pillar scene (Pillars.tsx + PillarStory.tsx). Large screens: the section is a scroll runway and
+ * .story-pin stays fixed under the header while the steps swap in place, so each step's text and
+ * its specimen share one top line (and one bottom line) at every scroll position. One card frame and
+ * one controls row never fade; only the content that changes does. Small screens keep the stacked
+ * pairs.
+ * ------------------------------------------------------------------------- */
+.story-frame,
+.story-controls,
+.story-runway {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  /* The runway: ~70% of a viewport of scrolling for each further step (long enough for a
+     specimen to finish building). It must be real content after the pin — a sticky element only
+     travels inside its parent's content box — and the pin consumes it, so nothing blank is left. */
+  .story-runway {
+    display: block;
+    height: calc((var(--steps) - 1) * 70svh);
+  }
+
+  .story-pin {
+    position: sticky;
+    /* Centred in the space under the header, nudged up a little (the scene is ~25rem tall);
+       just under the header on short screens. */
+    top: max(6.5rem, calc(50svh - 11rem));
+  }
+
+  .story-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .story-pair {
+    display: contents;
+  }
+
+  /* The swap: the outgoing content clears in place, then the incoming one comes in — two steps
+     are never on screen together. Text rises in from just below; it never drifts on the way out. */
+  .story-step {
+    grid-area: 1 / 1;
+    /* Room for the controls row, which sits on the row's bottom line. */
+    padding-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      opacity 100ms linear,
+      transform 0s 100ms;
+  }
+
+  .story-step[data-current] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity 300ms var(--ease-out-quint) 120ms,
+      transform 300ms var(--ease-out-quint) 120ms;
+  }
+
+  /* One card for every specimen: border, surface, title rule and "Simulação" stay solid. */
+  .story-frame {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+  }
+
+  /* Specimens share the cell and the size of the tallest, so the card never resizes. */
+  .story-figure {
+    grid-area: 1 / 2;
+    align-self: stretch;
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 100ms linear,
+      visibility 0s 100ms;
+  }
+
+  /* An outgoing specimen freezes where it is while it clears; it never adds rows on the way out. */
+  .story-figure:not([data-current]) .beat {
+    animation-play-state: paused;
+  }
+
+  .story-figure[data-current] {
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 260ms var(--ease-out-quint) 120ms;
+  }
+
+  .story-figure > .specimen-shell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .story-figure .specimen-stage,
+  .story-figure .specimen-stage > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  /* The shared frame draws the chrome; each specimen keeps only its title and contents (same
+     geometry, so nothing moves when they swap). */
+  .story-figure .specimen-frame {
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .story-figure .specimen-bar {
+    border-bottom-color: transparent;
+  }
+
+  .story-figure .specimen-honesty {
+    visibility: hidden;
+  }
+
+  .story-figure .story-replay {
+    display: none;
+  }
+
+  /* Rail + replay. Its centre line runs along the card's bottom edge (the row is 2rem tall). */
+  .story-controls {
+    grid-area: 1 / 1;
+    align-self: end;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: -1rem;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: reduce) {
+  .story-step,
+  .story-step[data-current],
+  .story-figure,
+  .story-figure[data-current] {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Small screens: scroll drives each specimen card into place (a drift the text doesn't share, so
+   the card moves at its own pace — parallax). Scroll-linked, compositor-only; browsers without
+   scroll-driven animations and reduced motion simply show the card in place. */
+@media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .story-figure > .specimen-shell {
+      animation: story-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes story-drift {
+  from {
+    opacity: 0.5;
+    transform: translateY(48px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The contact console's prompt cursor: a block that blinks where the visitor types next. */
+.prompt-cursor {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.6em;
+  height: 1.15em;
+  translate: 0 -50%;
+  /* Ink on paper, paper on graphite — like a terminal block cursor. */
+  background: var(--foreground);
+  pointer-events: none;
+  animation: prompt-blink 1.06s steps(1) infinite;
+}
+
+@keyframes prompt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt-cursor {
+    animation: none;
+  }
+}
+
+/* Specimen beats: the default is the finished state (server render, no JS, reduced motion).
+   PillarStory sets data-phase="idle" then "playing" to replay them once. */
+[data-phase='idle'] .beat {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+[data-phase='playing'] .beat {
+  animation: beat-in 380ms var(--ease-out-quint) var(--t, 0ms) both;
+}
+
+@keyframes beat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.specimen-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--foreground) 9%, transparent), transparent);
+}
+
+[data-phase='playing'] .specimen-scan {
+  animation: scan 640ms linear 60ms both;
+}
+
+@keyframes scan {
+  0% {
+    opacity: 1;
+    transform: translateY(-2.5rem);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(12rem);
+  }
+}
+
+/* Static on purpose: the hero console is the only thing on the page that moves by itself. */
+.specimen-ring {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border);
+  border-top-color: var(--foreground);
+  border-right-color: var(--foreground);
+}
+
+.specimen-live {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--brand);
+}
+
+/* Small popovers (language menu): grow from their trigger's corner. */
+@keyframes menu-pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pop-y, -4px)) scale(0.97);
+  }
+}
+
+.menu-pop:not([hidden]) {
+  animation: menu-pop 140ms var(--ease-out-quint);
 }
 
 @keyframes fade {
@@ -141,8 +435,19 @@
     animation-name: fade;
   }
 
-  [data-reveal='hidden'] {
-    transform: none;
+  .enter-lead,
+  .menu-pop:not([hidden]) {
+    animation: none;
+  }
+
+  [data-phase] .beat {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .specimen-scan {
+    display: none;
   }
 
   ::view-transition-group(*),

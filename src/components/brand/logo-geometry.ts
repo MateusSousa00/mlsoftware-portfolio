@@ -1,4 +1,4 @@
-// Generated from the M&L identity PNGs (docs/cropped_logo_assets.zip) by a one-off tracing script.
+// Generated from the original M&L identity PNGs by a one-off tracing script (exported SVGs: public/brand/).
 // Geometry: monogram cap height 80 units, diagonals at 3:4; wordmark letters M/L rebuilt geometrically,
 // "&" from Montserrat ExtraBold and "SOFTWARE" from Montserrat Bold (both OFL), converted to paths.
 // Edit by regenerating, not by hand.
