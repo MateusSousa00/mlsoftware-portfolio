@@ -19,14 +19,6 @@ const SPECIMENS: Record<(typeof PILLARS)[number], ReactNode> = {
   legacy: <LegacySpecimen />
 };
 
-/** Every area links to the case that covers it (the fintech case spans all four). */
-const EVIDENCE: Partial<Record<(typeof PILLARS)[number], string>> = {
-  payments: '#case-fintech',
-  documents: '#case-fintech',
-  whatsapp: '#case-fintech',
-  legacy: '#case-fintech'
-};
-
 /**
  * The four areas. Large screens: a pinned scene — text and specimen stay fixed side by side (top
  * and bottom edges on one line) while scrolling through the section swaps the step, replays its
@@ -75,14 +67,6 @@ export default function Pillars() {
                         {t(`items.${id}.result`)}
                       </span>
                     </p>
-                    {EVIDENCE[id] && (
-                      <a
-                        href={EVIDENCE[id]}
-                        className="mt-3 ml-9 inline-flex text-sm font-medium text-signal underline decoration-signal/40 underline-offset-4 transition-colors hover:decoration-signal"
-                      >
-                        {t('evidence')}
-                      </a>
-                    )}
                     <div className="mt-7 max-w-xl space-y-3 leading-relaxed">
                       <p className="text-muted-foreground">
                         <span className="sr-only">{t('whyLabel')}: </span>

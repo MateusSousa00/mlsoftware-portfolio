@@ -20,7 +20,7 @@
       "invoiceToErp": "NF-e lida e enviada ao ERP",
       "injectionBlocked": "Injeção de prompt bloqueada",
       "statementMatched": "Extrato do dia batido com o ERP",
-      "routeMigrated": "Rota <code>/pedidos</code> migrada para TypeScript",
+      "routeMigrated": "Rota <code>/pedidos</code> migrada",
       "humanReview": "Documento atípico para revisão humana",
       "duplicateBill": "Segunda via enviada no WhatsApp",
       "contractTests": "Testes de contrato aprovados",
@@ -56,28 +56,27 @@
         "title": "Pagamentos e conciliação",
         "why": "Cada pagamento não conciliado vira retrabalho manual, risco de erro e caixa que ninguém enxerga com clareza.",
         "what": "Construímos pipelines de pagamento Pix ponta a ponta, conciliação automática em tempo real e integrações com bancos e provedores de pagamento.",
-        "result": "Conciliação Pix em tempo real para uma fintech brasileira de pagamentos, com volume mensal de seis dígitos em reais."
+        "result": "Conciliação de pagamentos em tempo real, em produção."
       },
       "documents": {
         "title": "Documentos e back‑office",
         "why": "Emissão e revisão manual de documentos travam o back‑office e não escalam com o crescimento da operação.",
         "what": "Automatizamos emissão de notas fiscais e fluxos de documentos, e aplicamos IA para analisar, validar e aprovar documentos com segurança.",
-        "result": "120 notas fiscais por minuto, com zero perda de dados. Com IA, cada documento deixou de exigir de 5 a 10 minutos de revisão manual."
+        "result": "Automação de leitura e validação de documentos fiscais com IA, em produção."
       },
       "whatsapp": {
         "title": "Atendimento no WhatsApp",
         "why": "Seu cliente já está no WhatsApp. Um bot mal protegido, porém, vira porta de entrada para fraudes e vazamento de dados.",
         "what": "Integramos a WhatsApp Business API a notificações e atendimento com IA, com testes de segurança contra prompt injection e phishing antes de ir ao ar.",
-        "result": "Chatbot de WhatsApp em produção testado contra prompt injection e phishing."
+        "result": "Chatbot de atendimento via WhatsApp Business API, com testes de segurança contra prompt injection, em produção."
       },
       "legacy": {
         "title": "Integrações e sistemas legados",
         "why": "Sistemas legados e integrações frágeis deixam cada mudança lenta, cara e arriscada.",
         "what": "Conectamos sistemas, APIs de terceiros e provedores, e migramos stacks legadas para arquiteturas modernas de forma incremental.",
-        "result": "Migração incremental de uma stack legada .NET para uma arquitetura moderna em TypeScript, conduzida com a operação em funcionamento."
+        "result": "Migração incremental de sistema legado para arquitetura moderna, com a operação no ar."
       }
     },
-    "evidence": "Ver no case",
     "replay": "Repetir",
     "specimens": {
       "payments": {
@@ -116,14 +115,14 @@
         "m4": "Não posso compartilhar dados de outras pessoas. Posso ajudar com algo da sua conta?"
       },
       "legacy": {
-        "caption": "Exemplo ilustrativo: rotas de um sistema .NET migram uma a uma para TypeScript enquanto a operação continua no ar.",
+        "caption": "Exemplo ilustrativo: rotas de um sistema legado migram uma a uma para a nova arquitetura enquanto a operação continua no ar.",
         "title": "Migração",
         "route": "Rota",
         "status": "Status",
         "routes": ["/pedidos", "/clientes", "/faturas", "/estoque", "/relatorios"],
-        "migrated": "TypeScript",
+        "migrated": "Migrado",
         "migrating": "Em migração",
-        "legacy": ".NET",
+        "legacy": "Legado",
         "live": "Operação no ar"
       }
     }
@@ -162,12 +161,6 @@
     "heading": "Cases",
     "subheading": "Uma seleção de trabalhos que nosso time colocou em produção.",
     "items": {
-      "fintech": {
-        "name": "Fintech brasileira de pagamentos",
-        "tag": "Pagamentos",
-        "description": "Pipeline de pagamentos Pix com conciliação em tempo real, notificações via WhatsApp Business API, validação de documentos com IA e modernização de uma stack legada .NET.",
-        "results": ["Conciliação Pix em tempo real, com volume mensal de seis dígitos em reais.", "Stack legada .NET migrada para TypeScript aos poucos, com a operação no ar."]
-      },
       "commerce": {
         "name": "Loja e plataforma editorial integradas",
         "tag": "E-commerce e conteúdo",
@@ -178,12 +171,6 @@
         "tag": "Site institucional",
         "description": "Frontend reconstruído do zero em Next.js e Tailwind, com foco em velocidade, SEO e geração de contatos."
       }
-    },
-    "labels": {
-      "built": "O que construímos",
-      "areas": "Áreas",
-      "others": "Outros projetos",
-      "results": "Resultados"
     }
   },
   "process": {

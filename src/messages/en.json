@@ -20,7 +20,7 @@
       "invoiceToErp": "Invoice read and sent to the ERP",
       "injectionBlocked": "Prompt injection blocked",
       "statementMatched": "Daily statement matched to the ERP",
-      "routeMigrated": "Route <code>/orders</code> moved to TypeScript",
+      "routeMigrated": "Route <code>/orders</code> migrated",
       "humanReview": "Unusual document sent to human review",
       "duplicateBill": "Duplicate bill sent on WhatsApp",
       "contractTests": "Contract tests passed",
@@ -56,28 +56,27 @@
         "title": "Payments and reconciliation",
         "why": "Every unreconciled payment turns into manual rework, error risk and cash no one can see clearly.",
         "what": "We build end-to-end Pix payment pipelines, automated real-time reconciliation and integrations with banks and payment providers.",
-        "result": "Real-time Pix reconciliation for a Brazilian payments fintech, with six-figure monthly volume in reais."
+        "result": "Real-time payment reconciliation, in production."
       },
       "documents": {
         "title": "Documents and back‑office",
         "why": "Manual document issuing and review bottleneck the back‑office and don’t scale as the operation grows.",
         "what": "We automate invoice issuing and document workflows, and apply AI to analyze, validate and approve documents safely.",
-        "result": "120 invoices per minute with zero data loss. With AI, each document no longer needs 5 to 10 minutes of manual review."
+        "result": "AI-powered reading and validation of tax documents, in production."
       },
       "whatsapp": {
         "title": "Customer service on WhatsApp",
         "why": "Your customers are already on WhatsApp. A poorly protected bot, however, becomes an entry point for fraud and data leaks.",
         "what": "We integrate the WhatsApp Business API into notifications and AI-powered service, with security testing against prompt injection and phishing before going live.",
-        "result": "Production WhatsApp chatbot tested against prompt injection and phishing."
+        "result": "Customer service chatbot on the WhatsApp Business API, security-tested against prompt injection, in production."
       },
       "legacy": {
         "title": "Integrations and legacy systems",
         "why": "Legacy systems and fragile integrations make every change slow, expensive and risky.",
         "what": "We connect systems, third-party APIs and providers, and migrate legacy stacks to modern architectures incrementally.",
-        "result": "Incremental migration of a legacy .NET stack to a modern TypeScript architecture, carried out while the operation kept running."
+        "result": "Incremental migration of a legacy system to a modern architecture, with the operation live."
       }
     },
-    "evidence": "See the case",
     "replay": "Replay",
     "specimens": {
       "payments": {
@@ -116,14 +115,14 @@
         "m4": "I can’t share other people’s data. Can I help with something on your account?"
       },
       "legacy": {
-        "caption": "Illustrative example: routes of a .NET system move to TypeScript one by one while the operation stays live.",
+        "caption": "Illustrative example: routes of a legacy system move to the new architecture one by one while the operation stays live.",
         "title": "Migration",
         "route": "Route",
         "status": "Status",
         "routes": ["/orders", "/customers", "/invoices", "/inventory", "/reports"],
-        "migrated": "TypeScript",
+        "migrated": "Migrated",
         "migrating": "Migrating",
-        "legacy": ".NET",
+        "legacy": "Legacy",
         "live": "Operation live"
       }
     }
@@ -162,12 +161,6 @@
     "heading": "Cases",
     "subheading": "A selection of work our team has shipped to production.",
     "items": {
-      "fintech": {
-        "name": "Brazilian payments fintech",
-        "tag": "Payments",
-        "description": "Pix payment pipeline with real-time reconciliation, notifications via the WhatsApp Business API, AI document validation and modernization of a legacy .NET stack.",
-        "results": ["Real-time Pix reconciliation at six-figure monthly volume in reais.", "Legacy .NET stack moved to TypeScript step by step, with the operation live."]
-      },
       "commerce": {
         "name": "Integrated store and editorial platform",
         "tag": "E-commerce and content",
@@ -178,12 +171,6 @@
         "tag": "Corporate website",
         "description": "Frontend rebuilt from scratch in Next.js and Tailwind, focused on speed, SEO and lead generation."
       }
-    },
-    "labels": {
-      "built": "What we built",
-      "areas": "Areas",
-      "others": "Other projects",
-      "results": "Results"
     }
   },
   "process": {

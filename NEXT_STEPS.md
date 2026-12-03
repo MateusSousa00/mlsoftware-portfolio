@@ -62,8 +62,8 @@ The repo's `.env` holds the public values. Vercel needs the same values for Prod
 - [ ] **[owner]** Scheduling copy: once the scheduling link exists, check that "Agendar conversa"
       matches what the tool shows (length of the call, video or phone).
 - [ ] **[owner]** Optional: an address or city line in the footer next to the CNPJ, if wanted.
-- [ ] **[owner]** Optional: more cases. The page has one full case (fintech) and two anonymized
-      projects; each new case needs what was built, the areas and 1–2 verifiable results.
+- [ ] **[owner]** Optional: more cases. The page lists two anonymized projects, and each area's
+      result stands alone (no case link); a new case needs what was built and 1–2 verifiable results.
 
 ## 6. Performance and quality follow-ups (not blocking)
 
