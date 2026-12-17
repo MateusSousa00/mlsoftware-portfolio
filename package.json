@@ -6,6 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "lint": "eslint .",
     "shots": "node scripts/shots.mjs",
     "perf": "node scripts/perf.mjs",
@@ -24,6 +28,8 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@opennextjs/aws": "^4.3.1",
+    "@opennextjs/cloudflare": "^1.21.1",
     "@tailwindcss/postcss": "^4.3.1",
     "@types/node": "^24.10.4",
     "@types/react": "^19.2.17",
@@ -39,7 +45,8 @@
     "postcss": "^8.5.15",
     "prettier": "^3.8.4",
     "tailwindcss": "^4.3.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.176.0"
   },
   "packageManager": "pnpm@10.34.9"
 }
