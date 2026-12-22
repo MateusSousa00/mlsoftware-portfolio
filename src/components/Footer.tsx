@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Logo } from '@/components/brand/Logo';
 import { BrandName } from '@/components/brand/BrandName';
+import { LinkedInIcon } from '@/components/icons';
 import LocaleSwitcher from './LocaleSwitcher';
 import { whatsappUrl, calendarUrl } from '@/lib/contact';
 
@@ -14,6 +15,7 @@ const NAV = [
 /** Company identifiers, public on purpose: business buyers look for them. */
 const EMAIL = 'contact@mlsoftware.tech';
 const CNPJ = '48.326.832/0001-29';
+const LINKEDIN_URL = 'https://www.linkedin.com/company/mlsoftware/';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -30,6 +32,16 @@ export function Footer() {
           <div>
             <Logo variant="lockup" className="h-12 w-auto" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">{t('tagline')}</p>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('linkedin')}
+              data-track="linkedin:footer"
+              className="mt-5 inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <LinkedInIcon className="h-5 w-5" />
+            </a>
           </div>
           <div className="grid grid-cols-2 gap-8">
             <nav aria-label={t('navLabel')}>
