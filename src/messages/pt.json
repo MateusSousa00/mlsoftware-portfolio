@@ -162,14 +162,14 @@
     "subheading": "Uma seleção de trabalhos que nosso time colocou em produção.",
     "items": {
       "commerce": {
-        "name": "Loja e plataforma editorial integradas",
-        "tag": "E-commerce e conteúdo",
-        "description": "Catálogo de e-commerce e conteúdo editorial unificados em uma só experiência, com operação de vendas e publicação nas mãos do time do cliente."
+        "name": "Processamento inteligente de documentos",
+        "tag": "AI Agents e automação",
+        "description": "Extração automática de dados de notas, faturas e formulários a partir de um grande volume de documentos recebidos, substituindo digitação manual por um fluxo com validação e fila de exceções para o time revisar só o que realmente precisa de atenção."
       },
       "services": {
-        "name": "Presença digital de uma empresa de serviços",
-        "tag": "Site institucional",
-        "description": "Frontend reconstruído do zero em Next.js e Tailwind, com foco em velocidade, SEO e geração de contatos."
+        "name": "Integração de sistemas em alto volume",
+        "tag": "Backoffice e integrações",
+        "description": "Várias plataformas e APIs de terceiros integradas em um único fluxo de backoffice para um cliente com alto volume de transações no dia a dia, eliminando conciliação manual e dando ao time de operações uma fila de exceções no lugar de conferir tudo à mão."
       }
     }
   },
@@ -244,7 +244,9 @@
     "contactLabel": "Contato",
     "simulation": "As animações desta página são simulações ilustrativas.",
     "rights": "Todos os direitos reservados.",
-    "cnpj": "CNPJ"
+    "cnpj": "CNPJ",
+    "linkedin": "LinkedIn da M&L Software",
+    "instagram": "Instagram da M&L Software"
   },
   "LocaleSwitcher": {
     "label": "Alterar idioma",

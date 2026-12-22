@@ -162,14 +162,14 @@
     "subheading": "A selection of work our team has shipped to production.",
     "items": {
       "commerce": {
-        "name": "Integrated store and editorial platform",
-        "tag": "E-commerce and content",
-        "description": "E-commerce catalogue and editorial content unified in one experience, with sales and publishing run by the client’s own team."
+        "name": "Intelligent document processing",
+        "tag": "AI agents and automation",
+        "description": "Automated data extraction from invoices and forms across a high volume of incoming documents, replacing manual data entry with a flow that validates results and routes exceptions to a queue, so the team only reviews what actually needs attention."
       },
       "services": {
-        "name": "Digital presence for a services company",
-        "tag": "Corporate website",
-        "description": "Frontend rebuilt from scratch in Next.js and Tailwind, focused on speed, SEO and lead generation."
+        "name": "High-volume system integration",
+        "tag": "Backoffice and integrations",
+        "description": "Multiple third-party platforms and APIs integrated into a single backoffice flow for a client with heavy day-to-day transaction volume, removing manual reconciliation and giving the operations team an exception queue instead of checking everything by hand."
       }
     }
   },
@@ -244,7 +244,9 @@
     "contactLabel": "Contact",
     "simulation": "The animations on this page are illustrative simulations.",
     "rights": "All rights reserved.",
-    "cnpj": "CNPJ (tax ID)"
+    "cnpj": "CNPJ (tax ID)",
+    "linkedin": "M&L Software on LinkedIn",
+    "instagram": "M&L Software on Instagram"
   },
   "LocaleSwitcher": {
     "label": "Change language",
