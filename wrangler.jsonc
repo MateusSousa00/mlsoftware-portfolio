@@ -22,13 +22,7 @@
       "service": "mlsoftware-portfolio"
     }
   ],
-  "r2_buckets": [
-    // Create a R2 binding with the binding name "NEXT_INC_CACHE_R2_BUCKET"
-    // {
-    //   "binding": "NEXT_INC_CACHE_R2_BUCKET",
-    //   "bucket_name": "<BUCKET_NAME>",
-    // },
-  ],
+  "vars": { "NEXT_PUBLIC_WHATSAPP_NUMBER": "+5511934213081" },
   "images": {
     // Enable image optimization
     // see https://opennext.js.org/cloudflare/howtos/image

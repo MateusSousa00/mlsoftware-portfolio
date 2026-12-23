@@ -12,6 +12,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The bare domain redirects to www (same behavior the site had on Vercel).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'mlsoftware\\.com\\.br' }],
+        destination: 'https://www.mlsoftware.com.br/:path*',
+        statusCode: 308
+      },
       // mlsoftware.tech (and www) permanently moves to mlsoftware.com.br, preserving path.
       {
         source: '/:path*',
